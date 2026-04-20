@@ -10,10 +10,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      overflow-y: auto;           /* Global scrolling enabled */
-      margin: 0;
-      padding: 0;
-      height: 100vh;
+      overflow-y: scroll;
     }
     .dzongkha {
       font-family: 'Uchen', 'Inter', sans-serif;
@@ -26,7 +23,6 @@
       background-repeat: repeat-x;
       animation: moveBg 400s linear infinite;
       overflow: hidden;
-      height: 100vh;
     }
     @keyframes moveBg {
       0% { background-position: 0 0; }
@@ -55,48 +51,78 @@
     .bubble { position: absolute; bottom: 300px; background: white; padding: 20px; border-radius: 20px; width: 280px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 4px solid #ff9f1c; z-index: 400; }
     #shop-bubble { bottom: 360px; left: -60px; }
 
-    /* Make all important screens scrollable */
-    #introScreen, #storyScreen, #welcome, #level1Intro, #level2Intro, #level3Intro, #level4Intro,
-    #normalComplete, #finalComplete, #reflectionPage, .quiz-container {
-      overflow-y: auto;
-      max-height: 100vh;
-      padding: 10px;
-    }
-    .intro-content, .reflection-content {
+    /* Scrollable Intros - Applied to both Developer screen and Story screen */
+    .intro-content {
       max-height: 85vh;
       overflow-y: auto;
+      padding-right: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #ff9f1c #f3f4f6;
+    }
+    .intro-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    .intro-content::-webkit-scrollbar-thumb {
+      background-color: #ff9f1c;
+      border-radius: 20px;
+    }
+    .intro-content::-webkit-scrollbar-track {
+      background: #f3f4f6;
+      border-radius: 20px;
+    }
+
+    /* Smooth Zoom Animation for Intro Screen */
+    #introContent {
+      animation: introZoom 1.2s ease-out forwards;
+    }
+    @keyframes introZoom {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
   </style>
 </head>
 <body class="bg-gradient-to-br from-[#fff8e1] to-[#ffe4c4] text-slate-800">
 
-  <!-- Intro Screen -->
-  <div id="introScreen" class="fixed inset-0 bg-gradient-to-br from-[#1e2937] to-[#334155] flex items-center justify-center z-[2000]">
-    <div class="intro-content bg-white text-slate-800 max-w-2xl w-full mx-4 rounded-3xl shadow-2xl p-12 text-center">
+  <!-- Intro Screen (Developer + Purpose) - Now Scrollable -->
+  <div id="introScreen" class="fixed inset-0 bg-gradient-to-br from-[#1e2937] to-[#334155] flex items-center justify-center z-[2000] overflow-hidden">
+    <div id="introContent" class="bg-white text-slate-800 max-w-2xl w-full mx-4 rounded-3xl shadow-2xl p-12 max-h-[92vh] flex flex-col">
       <div class="text-8xl mb-8">🇧🇹</div>
       <h1 class="text-5xl font-bold text-[#ff6b00] mb-3">Spelling Bazaar</h1>
       <p class="text-3xl text-[#ff9f1c] mb-10">Dzongkha Spelling Learning Game</p>
-      <div class="text-left mx-auto max-w-lg space-y-6 text-slate-700 text-xl">
+      
+      <div class="intro-content flex-1 overflow-y-auto pr-4 text-left mx-auto max-w-lg space-y-6 text-slate-700 text-xl">
         <p><strong>Developed by:</strong> Thinley Wangchuk</p>
         <p><strong>Created for:</strong> Class 9 Students</p>
         <p><strong>Purpose:</strong> This game helps students learn correct Dzongkha spellings and vocabularies through fun and interactive gameplay.</p>
         <p class="text-lg text-slate-600">Designed to make learning Dzongkha spelling enjoyable for students while improving their language skills.</p>
+        <p>The developer aims to improve in future.</p>
       </div>
-      <button onclick="startFromIntro()" class="mt-12 w-full bg-gradient-to-r from-[#ff9f1c] to-[#f76c6f] text-white py-6 rounded-3xl text-3xl font-bold shadow-lg hover:scale-105 transition">Continue</button>
+
+      <button onclick="startFromIntro()" 
+              class="mt-12 w-full bg-gradient-to-r from-[#ff9f1c] to-[#f76c6f] text-white py-6 rounded-3xl text-3xl font-bold shadow-lg hover:scale-105 transition">
+        Continue
+      </button>
     </div>
   </div>
 
-  <!-- Story Screen -->
-  <div id="storyScreen" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[1500]">
-    <div class="bg-white text-slate-800 max-w-2xl w-full mx-4 rounded-3xl shadow-2xl p-12 text-center">
-      <div class="text-7xl mb-8">🇧🇹</div>
-      <h2 class="text-4xl font-bold text-[#ff6b00] mb-8">The Young Trader's Dream</h2>
-      <p class="text-2xl leading-relaxed text-slate-700 mb-12">
-        "In the bustling bazaar of Bhutan, a young boy dreams of becoming the greatest trader in the kingdom.<br><br>
-        To succeed, he must master the correct Dzongkha spellings and words".<br><br>
-        Join him on this fun learning journey through the Spelling Bazaar!
-      </p>
-      <button onclick="startStoryToLevel1()" class="w-full bg-gradient-to-r from-[#ff9f1c] to-[#f76c6f] text-white py-6 rounded-3xl text-3xl font-bold shadow-lg hover:scale-105 transition">Continue to Level 1</button>
+  <!-- Story Screen - Scrollable -->
+  <div id="storyScreen" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[1500] overflow-hidden">
+    <div class="bg-white text-slate-800 max-w-2xl w-full mx-4 rounded-3xl shadow-2xl p-8 md:p-12 max-h-[92vh] flex flex-col">
+      <div class="intro-content flex-1 overflow-y-auto pr-4 text-center">
+        <div class="text-7xl mb-8">🇧🇹</div>
+        <h2 class="text-4xl font-bold text-[#ff6b00] mb-8">The Young Trader's Dream</h2>
+        <p class="text-2xl leading-relaxed text-slate-700">
+          "In the bustling bazaar of Bhutan, a young boy dreams of becoming the greatest trader in the kingdom.<br><br>
+          To succeed, he must master the correct Dzongkha spellings and words".<br><br>
+          Join him on this fun learning journey through the Spelling Bazaar!
+        </p>
+      </div>
+      <div class="mt-10 pt-6 border-t border-gray-100">
+        <button onclick="startStoryToLevel1()" 
+                class="w-full bg-gradient-to-r from-[#ff9f1c] to-[#f76c6f] text-white py-6 rounded-3xl text-3xl font-bold shadow-lg hover:scale-105 transition">
+          Continue to Level 1
+        </button>
+      </div>
     </div>
   </div>
 
@@ -109,9 +135,9 @@
     </div>
   </div>
 
-  <!-- Level Intros (all scrollable) -->
+  <!-- Level Intros (unchanged) -->
   <div id="level1Intro" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
       <div class="text-6xl mb-6">🎤</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">གནས་རིམ་དང་པ།</h2>
       <h3 class="dzongkha text-2xl mb-6 text-[#ff9f1c]">Level 1 - སྒྲ་གཟུང་ཉན་ཏེ་ཡིག་སྡེབ་བལྟ་ནི།</h3>
@@ -125,7 +151,7 @@
   </div>
 
   <div id="level2Intro" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
       <div class="text-6xl mb-6">🔍</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">གནས་རིམ་གཉིས་པ།</h2>
       <h3 class="dzongkha text-2xl mb-6 text-[#ff9f1c]">Level 2 - ཅ་ལ་འཚོལ་ཏེ་ དེའི་སྐོར་ལས་ལྷབ་ནི།</h3>
@@ -138,7 +164,7 @@
   </div>
 
   <div id="level3Intro" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
       <div class="text-6xl mb-6">📝</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">གནས་རིམ་གསུམ་པ།</h2>
       <h3 class="dzongkha text-2xl mb-6 text-[#ff9f1c]">Level 3 Learning Verbs - ལཱ་འབད་ཐངས་བལྟ་སྟེ་མིང་ཚིག་ལྷབ་ནི།</h3>
@@ -152,7 +178,7 @@
   </div>
 
   <div id="level4Intro" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
       <div class="text-6xl mb-6">📊</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#8b5cf6]">ཁྱོད་ཀྱིས་ག་དེམ་ཅིག་ཤེས་ནུག་ག་བལྟ།</h2>
       <h3 class="dzongkha text-2xl mb-6 text-violet-600">Self Assessment - རང་ཉིད་དབྱེ་ཞིབ་འབད།</h3>
@@ -204,9 +230,9 @@
     </button>
   </div>
 
-  <!-- Normal Complete (Level 1-3) -->
+  <!-- Normal Complete -->
   <div id="normalComplete" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
       <div class="text-6xl mb-6">🎉</div>
       <h2 id="normal-title" class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">བཀྲིས་བདེ་ལེགས། གནས་རིམ་རྫོགས་སོ།།</h2>
       <p class="dzongkha text-2xl mb-6">You scored <span id="normal-score" class="font-bold text-[#ff9f1c]"></span> points!</p>
@@ -214,9 +240,9 @@
     </div>
   </div>
 
-  <!-- Final Screen - Only after Level 4 -->
+  <!-- Final Complete -->
   <div id="finalComplete" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
       <div class="text-6xl mb-6">🎉</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">བཀྲིས་བདེ་ལེགས།<br>རྩེདམོ་ཆ་ཚང་རྫོགས་སོ།།</h2>
       <p class="dzongkha text-2xl mb-8">You scored <span id="final-score" class="font-bold text-[#ff9f1c]"></span> points!</p>
@@ -227,9 +253,9 @@
     </div>
   </div>
 
-  <!-- Reflection Page (scrollable) -->
+  <!-- Reflection Page -->
   <div id="reflectionPage" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[500]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-lg w-full text-center shadow-2xl reflection-content">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-lg w-full text-center shadow-2xl">
       <h2 class="dzongkha text-4xl font-bold mb-6 text-violet-700">ད་རིས་ཁྱོད་ཀྱིས་ག་ཅི་ཤེས་ཡོད་ན་བྲིས།</h2>
       <textarea id="reflectionText" class="w-full h-48 p-6 dzongkha text-xl border-4 border-violet-300 rounded-3xl focus:border-violet-600 focus:outline-none" placeholder="འདི་ནང་བྲིས་..."></textarea>
       <div class="flex gap-4 mt-8">
@@ -239,30 +265,27 @@
     </div>
   </div>
 
-  <!-- Quiz Modals (all scrollable) -->
+  <!-- Quiz Modals -->
   <div id="quizLevel1" class="hidden fixed inset-0 flex items-center justify-center z-[1000]">
-    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-[#ff9f1c] overflow-y-auto max-h-[85vh]">
+    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-[#ff9f1c]">
       <h2 class="dzongkha text-center font-bold text-[#ff6b00] text-2xl mb-6" id="quiz1-title">སྒྲ་གཟུང་གི་དྲི་བའི་ལན་གདམ་ཁ་རྐྱབ།</h2>
       <div id="optionsLevel1" class="grid gap-3"></div>
     </div>
   </div>
-
   <div id="quizLevel2" class="hidden fixed inset-0 flex items-center justify-center z-[1000]">
-    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-emerald-500 overflow-y-auto max-h-[85vh]">
+    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-emerald-500">
       <h2 class="dzongkha text-center font-bold text-emerald-600 text-2xl mb-6" id="quiz2-title">དྲི་བའི་ལན་གདམ་ཁ་རྐྱབ།</h2>
       <div id="optionsLevel2" class="grid gap-3"></div>
     </div>
   </div>
-
   <div id="quizLevel3" class="hidden fixed inset-0 flex items-center justify-center z-[1000]">
-    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-violet-600 overflow-y-auto max-h-[85vh]">
+    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-violet-600">
       <h2 class="dzongkha text-center font-bold text-violet-600 text-2xl mb-6" id="quiz3-title">ཁྱོད་ཀྱིས་ མཐོང་མི་འདི་ ཡིག་ཐོག་ལུ་བྲིས།</h2>
       <div id="optionsLevel3" class="space-y-4"></div>
     </div>
   </div>
-
   <div id="quizLevel4" class="hidden fixed inset-0 flex items-center justify-center z-[1000]">
-    <div class="bg-white p-6 rounded-3xl max-w-[420px] w-[92%] shadow-2xl border-t-8 border-blue-600 overflow-y-auto max-h-[85vh]">
+    <div class="bg-white p-6 rounded-3xl max-w-[420px] w-[92%] shadow-2xl border-t-8 border-blue-600">
       <h2 class="dzongkha text-center font-bold text-blue-700 text-2xl mb-6" id="quiz4-title">དྲི་བ་<span id="question-number">1</span>/10</h2>
       <div id="questionText" class="dzongkha text-xl text-center mb-8 min-h-[80px]"></div>
       <div id="optionsLevel4" class="space-y-3"></div>
@@ -277,6 +300,65 @@
   <audio id="level4Music" loop><source src="sounds/level4bg.mp3" type="audio/mpeg"></audio>
 
   <script>
+    // ====================== SCROLLBAR FIX ======================
+    let scrollbarWidth = 0;
+    function getScrollbarWidth() {
+      const outer = document.createElement('div');
+      outer.style.visibility = 'hidden';
+      outer.style.overflow = 'scroll';
+      document.body.appendChild(outer);
+      const inner = document.createElement('div');
+      outer.appendChild(inner);
+      scrollbarWidth = outer.offsetWidth - inner.offsetWidth;
+      outer.parentNode.removeChild(outer);
+      return scrollbarWidth;
+    }
+
+    // ====================== INTRO + STORY FLOW ======================
+    const introMusic = document.getElementById('introMusic');
+
+    function showIntroScreen() {
+      document.getElementById('introScreen').classList.remove('hidden');
+      if (introMusic) {
+        introMusic.volume = 0.45;
+        introMusic.currentTime = 0;
+        introMusic.play().catch(() => {});
+      }
+    }
+
+    function startFromIntro() {
+      if (introMusic) introMusic.pause();
+      const introContent = document.getElementById('introContent');
+      introContent.style.transition = 'all 0.6s ease-out';
+      introContent.style.transform = 'scale(0.95)';
+      introContent.style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('introScreen').classList.add('hidden');
+        introContent.style.transition = '';
+        introContent.style.transform = '';
+        introContent.style.opacity = '';
+        document.getElementById('welcome').style.display = 'flex';
+      }, 600);
+    }
+
+    function startStoryToLevel1() {
+      const storyScreen = document.getElementById('storyScreen');
+      storyScreen.classList.add('fade-out');
+      setTimeout(() => {
+        storyScreen.classList.add('hidden');
+        storyScreen.classList.remove('fade-out');
+        showLevel1Intro();
+      }, 800);
+    }
+
+    function showStoryScreen() {
+      document.getElementById('storyScreen').classList.remove('hidden');
+    }
+
+    function showLevel1Intro() {
+      document.getElementById('level1Intro').classList.remove('hidden');
+    }
+
     // ====================== GLOBALS ======================
     const bgMusic = document.getElementById('bgMusic');
     const level2Music = document.getElementById('level2Music');
@@ -302,13 +384,49 @@
     level4Music.volume = 0.35;
 
     // ====================== DATA ======================
-    const storyFlow = [ /* your original storyFlow */ ];
-    const questions = [ /* your original questions */ ];
-    const searchLevels = [ /* your original searchLevels */ ];
-    const level3Data = [ /* your original level3Data */ ];
-    const assessmentQuestions = [ /* your original assessmentQuestions */ ];
+    const storyFlow = [
+      { speaker: "boy", text: "སྐུ་གཟུགས་བཟང་པོ་ལགས། (Hello!)" },
+      { speaker: "shop", text: "སྐུ་གཟུགས་བཟང་པོ། ག་དེམ་ཅིག་སྦེ་ བྱོན་ཡི།?" },
+      { speaker: "boy", text: "ནཱ་ལུ་ ཡི་གུའི་སྡེབ་ཤེས་པ་ཅིན་ གསོལ་ར་འཐོབ་ཟེར་གོ་ཡི། བདེན་ག་སྨོ?" },
+      { speaker: "shop", text: "ཨིན་ ཨིན། དྲི་བ་གསུམ་གྱི་ལན་ཕོག་པ་ཅིན་ འཐོབ།" },
+      { speaker: "boy", text: "སྤའོ་་་ དགའ་བས་སྟེ། ང་ལན་རྐྱབ་གེ་ལགས།" },
+      { speaker: "shop", text: "ཡ་་དེནི་ ཁྱོད་གྲ་གྲིག་ཨིན་ན? དྲི་བ་ལེགས་ལེགས་ཤོམ་སྦེ་ཉན་ཤིག།" }
+    ];
 
-    // ====================== HELPERS ======================
+    const questions = [
+      { dialogue: "དྲི་བ་༡། སྒྲ་གཟུང་ཉན་་་་་་་་?", audio: "sounds/audio1.mp3", options: ["བཀའ་", "དཀའ་", "མཀའ་", "བརྐ་"], answer: 0 },
+      { dialogue: "དྲི་བ་༢། སྒྲ་གཟུང་ཉན་་་་་་་་?", audio: "sounds/audio2.mp3", options: ["བཀའ་", "དཀའ་", "ཀཱ", "མཀའ་"], answer: 1 },
+      { dialogue: "དྲི་བ་༣། སྒྲ་གཟུང་ཉན་་་་་་་་?", audio: "sounds/audio3.mp3", options: ["སྐ་", "བསྐ་", "རྐ་", "བརྐ་"], answer: 2 }
+    ];
+
+    const searchLevels = [
+      { name: "༼སྐུ༽", img: "images/buddha_statue.png", reading: "འདི་ སངས་རྒྱས་ཀྱི་སྐུ་ཨིན་པས། འདི་ 'སྐུ' ཟེར་བྲི་དགོ། འདི་ང་བཅས་ཀྱི་གཟུགས་ཟེར་མི་གི་ ཞེ་སའི་ཚིག་ཡང་ཨིན། ཚིག་འདི་ 'རྐུ' ཟེར་མི་དང་ འཛོལ་ནིའི་ཉེན་ཁ་ཡོད།", quiz: { dialogue: "སྐུ་ཟེར་མི་འདི་ ག་ཅི་ཨིན་ལོ?", options: ["ཨརཝ་བརྐུ་ནི།", "རྩིགཔ་ཟ་ནི།", "གཟུགས་ཀྱི་ཞེ་ས།", "ལགཔ་གི་ཞེ་ས།"], answer: 2 } },
+      { name: "༼རྐུ༽ ", img: "images/wordku.png", reading: "འདི་ 'རྐུ' ཟེར་བའི་ཡི་གུ་ཨིན་པས། རྐུ་ཟེར་མི་འདི་ 'སྦྱིན་བདག་ལས་གནང་བ་མེད་པར་ འཐུ་འབག་ནི་ནི་ལུ་' གོཝ་ཨིན། ང་བཅས་ཀྱི་ ཨརཝ་རྐུ་ནི་ཟེར་སླབ་ནི་ཡོད་མེན་ན? འ་ནཱི་ཨིན། འདི་བྲིཝ་ད་ 'རྐུ' ཟེར་བྲི་དགོ།", quiz: { dialogue: "ཅ་ལ་གཅིག་ སྦྱིན་བདག་གི་གནང་བ་མེད་པར་ འབག་པ་ཅིན་ ག་དེ་སྦེ་ བྲི་འོང་?", options: ["ཨརཝ་འབད་དེས།", "ཨརཝ་སྐུ་དེས།", "ཨརཝ་ཀུ་དེས།", "ཨརཝ་རྐུ་དེས།"], answer: 3 } },
+      { name: "༼སྐར་མ་༽", img: "images/star.png", reading: "འདི་ ཡར་གནམ་ཁའི་སྐརམ་(Star)ཟེར་མི་འདི་ཨིན་པས། འདི་ཡིག་ཐོག་ལུ་འབྲིཝ་ད་ 'སྐར་མ་' ཟེར་བྲི་དགོ། དོ་རུང་ མི་གི་མིང་ 'ཀརྨ' ཟེར་མི་དང་ འཛོལ་ནི་མི་འོང་། ", quiz: { dialogue: "STAR ཟེར་མི་འདི་ རྫོང་ཁ་ནང་ག་དེ་སྦེ་ བྲི་དགོ་ལོ་?", options: ["ཀར་མ་", "སྐར་མ་", "དཀར་མ་", "བསྐར་མ།"], answer: 1 } }
+    ];
+
+    const level3Data = [
+      { image: "images/washing.gif", question: "མོ་ག་ཅི་འབདཝ་ཨིན་ན།", correct: "བསྐམ་", explanation: "འདི་གོ་ལ་བསྐམ་པའི་མཐོང་སྣང་ཨིན་པས། འདི་འབྲིཝ་ད་ 'བསྐམ་' ཟེར་བྲི་དགོ།" },
+      { image: "images/pouring.gif", question: "འདི་ ག་ཅི་འབདཝ་མས?", correct: "བཀང་", explanation: "ཧོད་ནང་ལུ་ཆུ་བཀང་དེས། འབྲིཝ་ད་ 'བཀང་' ཟེར་བྲི་དགོ། མདའ་གཞུ་གུར་བཀང་ནི་ཡང་ ཡིག་སྡེབ་དེ་སྦེ་ར་བྲི་དགོ།" },
+      { image: "images/stretching.gif", question: "ཁོང་གཉིས་ག་ཅི་འབད་དེས?" , correct: "བརྐྱང་", explanation: "ཁོང་གཉིས་ཀྱིས་རྐངམ་བརྐྱང་དེས། ལག་བརྐྱང་ནི་ཡང་ཅོག་ར་གཅིག། དེ་འབདཝ་ད་ བཀྲིན་བསྐྱང་ནི་ཟེར་མི་ཚུ་ 'བསྐྱང་' ཟེར་བྲི་དགོ། དེ་ཚུ་བརྗོད་སྒྲ་འདྲ་རུང་ ཡིག་སྡེབ་མི་འདྲ།" },
+      { image: "images/chopwood.gif", question: "ཁོ་ག་ཅི་འབད་དེས?", correct: "བཀག་", explanation: "ཁོ་ ་ཤིང་བཀག་དེས། ལམ་བཀག་ནི་ལུ་ཡང་དེ་སྦེ་ར་བྲི་དགོ། དེ་ལས་རོགས་ལུ་ དགག་པ་རྐྱབ་ད་ཡང་ 'བཀག་རྐྱབ་མས' ཟེར་ཡང་སླབ་སྲོལ་ཡོད།" },
+      { image: "images/stopcar.jpg", question: "འདི་ག་ཅི་གི་པར་སྨོ?", correct: "བཀག་", explanation: "ཁོ་ སྣུམ་འཁོར་བཀག་དེས། ད་ཅི་སླབ་དོ་བཟུམ་སྦེ་ ཤིང་བཀག་ནི་ལུ་ཡང་ དེ་སྦེ་ར་བྲི་འོང་། དེ་ཚུ་སེམས་ཁར་བཞག་དགོ་སྨ་རེད།" }
+    ];
+
+    const assessmentQuestions = [
+      { type: "tf", question: "རྐུ་ཟེར་མི་འདི་ སྦྱིན་བདག་གི་གནང་བ་མེད་པར་ ཅ་ལ་འཐུ་འབག་ནི་ལུ་གོ་དགོ།", answer: true },
+      { type: "fill", question: "______ ཟེར་མི་འདི་ལུས་ཀྱི་ཞེ་ས་ཨིན།", answer: "སྐུ" },
+      { type: "tf", question: "ཕྱི་རུ་གནམ་ཁར་ཤར་མི་འདི་ དཀར་མ་ ཨིན།?", answer: false },
+      { type: "fill", question: "གོ་ལ་ འདི་ཉིམ་ན་ ______ དགོ། (བརྐམ་ བསྐམ་ བཀམ་)", answer: "བསྐམ" },
+      { type: "tf", question: "'བསྐང་'དང་'བཀང་'གཉིས་དོན་དག་མི་འདྲ།", answer: true },
+      { type: "fill", question: "འཕྲལ་འཕྲལ་ རྐངམ་དང་ལགཔ་ ______དགོ། (བསྐྱང་། བརྐྱང་། ཀྱང་)", answer: "བརྐྱང" },
+      { type: "tf", question: "'ཤིང་བཀག་ནི་'དང་ 'ལམ་བཀག་ནི་' ཟེརཝ་ད་ ཡིག་སྡེབ་གཅིག་ར་ཨིན།", answer: true },
+      { type: "mcq", question: "ཁོ་གིས་ལམ་ཁར་ སྣུམ་འཁོར་ ______།", options: ["བསྐམ་དེས།", "བཀང་དེས།", "བརྐྱང་དེས།", "བཀག་དེས།"], answer: 3 },
+      { type: "fill", question: "ལུས་རྩལ་འབདཝ་ད་ རྐངམ་དང་ལགཔ་ ______དགོ། (བསྐྱང་། བརྐྱང་། ཀྱང་)", answer: "བརྐྱང" },
+      { type: "tf", question: "'སྐུ་'དང་'རྐུ་'གཉིས་ཀྱི་དོན་དག་གཅིག་ཨིན་པས།", answer: false }
+    ];
+
+    // ====================== HELPER FUNCTIONS ======================
     function showBubble(who, text) {
       document.getElementById('boy-bubble').classList.add('hidden');
       document.getElementById('shop-bubble').classList.add('hidden');
@@ -347,44 +465,90 @@
       document.getElementById('lives').innerText = '3';
     }
 
-    // ====================== INTRO FLOW ======================
-    function showIntroScreen() {
-      document.getElementById('introScreen').classList.remove('hidden');
-    }
-
-    function startFromIntro() {
-      document.getElementById('introScreen').classList.add('hidden');
-      document.getElementById('storyScreen').classList.remove('hidden');
-    }
-
-    function startStoryToLevel1() {
-      document.getElementById('storyScreen').classList.add('hidden');
-      document.getElementById('welcome').classList.remove('hidden');
-    }
-
+    // ====================== START GAME ======================
     function startGame() {
-      document.getElementById('welcome').classList.add('hidden');
-      resetAllVariables();
-      showLevel1Intro();
-    }
-
-    function showLevel1Intro() {
-      document.getElementById('level1Intro').classList.remove('hidden');
+      const welcome = document.getElementById('welcome');
+      welcome.classList.add('fade-out');
+      setTimeout(() => {
+        welcome.style.display = 'none';
+        welcome.classList.remove('fade-out');
+        showStoryScreen();
+      }, 800);
     }
 
     // ====================== LEVEL 1 ======================
     function startLevel1() {
       document.getElementById('level1Intro').classList.add('hidden');
       document.getElementById('level').innerText = "Level 1";
+      if (introMusic) {
+        introMusic.pause();
+        introMusic.currentTime = 0;
+      }
+      if (bgMusic) {
+        bgMusic.currentTime = 0;
+        bgMusic.volume = 0.35;
+        bgMusic.play().catch(() => {});
+      }
       gameState = "QUIZ";
       currentQuestion = 0;
       correctCount = 0;
       setupAudioQuestion();
     }
 
-    // (Your full Level 1, Level 2, Level 3, Level 4 functions go here - same as your latest script)
+    function setupAudioQuestion() {
+      if (currentQuestion >= questions.length) return;
+      const q = questions[currentQuestion];
+      showBubble('shop', q.dialogue + " 🎤");
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.innerHTML = '▶️ སྒྲ་ཉན། Play Audio';
+      nextBtn.onclick = playCurrentAudio;
+      hideAllQuizzes();
+    }
 
-    // For this response I kept the structure. Replace the comment below with your full working Level 1-4 code if needed.
+    function playCurrentAudio() {
+      const q = questions[currentQuestion];
+      if (currentAudio) currentAudio.pause();
+      currentAudio = new Audio(q.audio);
+      currentAudio.play();
+      setTimeout(() => showOptionsForCurrentQuestion(), 800);
+    }
+
+    function showOptionsForCurrentQuestion() {
+      const quizBoard = document.getElementById('quizLevel1');
+      quizBoard.classList.remove('hidden');
+      const optionsDiv = document.getElementById('optionsLevel1');
+      optionsDiv.innerHTML = '';
+      questions[currentQuestion].options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.className = "dzongkha bg-[#ff9f1c] hover:bg-orange-600 text-white px-8 py-5 rounded-3xl text-2xl font-bold w-full transition-transform";
+        btn.onclick = () => checkAnswer(index);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIndex) {
+      const q = questions[currentQuestion];
+      const isCorrect = selectedIndex === q.answer;
+      if (isCorrect) {
+        correctCount++;
+        points += 10;
+        document.getElementById('score').innerText = points;
+        showBubble('shop', "ལེགས་སོ། ཁྱོད་ཀྱིས་ཤེས་ནུག།");
+      } else {
+        showBubble('shop', "ལན་མ་ཕོག། སྒྲ་ལོག་ཉན།");
+        resetScoreOnWrong();
+        lives--;
+        document.getElementById('lives').innerText = lives;
+        if (lives <= 0) { hideAllQuizzes(); return; }
+      }
+      currentQuestion++;
+      if (correctCount >= 3) {
+        setTimeout(() => { hideAllQuizzes(); goToNextShop(); }, 1400);
+      } else if (currentQuestion < questions.length) {
+        setTimeout(() => { hideAllQuizzes(); setupAudioQuestion(); }, 1600);
+      }
+    }
 
     // ====================== COMMON PROGRESSION ======================
     function goToNextShop() {
@@ -399,10 +563,318 @@
       else if (nextLevelNumber === 4) document.getElementById('level4Intro').classList.remove('hidden');
     }
 
+    // ====================== LEVEL 2 ======================
+    function startLevel2() {
+      document.getElementById('level2Intro').classList.add('hidden');
+      document.getElementById('level').innerText = "Level 2";
+      bgMusic.pause();
+      level2Music.play().catch(() => {});
+      const world = document.getElementById('world');
+      const boxes = document.getElementById('searchBoxes');
+      world.style.animation = "none";
+      world.classList.add('level2-bg');
+      boxes.classList.remove('hidden');
+      const player = document.getElementById('player');
+      player.classList.add('walking');
+      player.style.left = "25%";
+      gameState = "SEARCHING";
+      openedBoxes = 0;
+      canClickBoxes = true;
+      currentFoundImage = null;
+      showBubble('shop', "སྒྲོམ་ནང་ག་ཅི་འདུག་ག་བལྟ།");
+    }
+
+    function startSearch(boxNumber) {
+      if (!canClickBoxes) return;
+      canClickBoxes = false;
+      const player = document.getElementById('player');
+      const boxes = document.querySelectorAll('#searchBoxes img');
+      const targetBox = boxes[boxNumber - 1];
+      player.classList.add('walking');
+      player.style.left = targetBox.style.left || "40%";
+      setTimeout(() => {
+        player.classList.remove('walking');
+        revealObject(boxNumber);
+      }, 1600);
+    }
+
+    function revealObject(boxNumber) {
+      const obj = searchLevels[boxNumber - 1];
+      currentObj = obj;
+      const world = document.getElementById('world');
+      const selectedBox = document.querySelectorAll('#searchBoxes img')[boxNumber - 1];
+      selectedBox.style.transition = "all 0.8s";
+      selectedBox.style.opacity = "0";
+      selectedBox.style.pointerEvents = "none";
+      const rect = selectedBox.getBoundingClientRect();
+      const worldRect = world.getBoundingClientRect();
+      const left = rect.left - worldRect.left;
+      const top = rect.top - worldRect.top;
+      const found = document.createElement('img');
+      found.src = obj.img;
+      found.className = "absolute w-40 md:w-52 lg:w-56 object-pop";
+      found.style.left = left + "px";
+      found.style.top = top + "px";
+      found.style.zIndex = "500";
+      world.appendChild(found);
+      currentFoundImage = found;
+      showBubble('boy', "འདི་ག་ཅི་ཨིན་ན?");
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = "block";
+      nextBtn.innerHTML = 'འཕྲོ་མཐུད། Next ➡️';
+      nextBtn.onclick = () => step1_Explain(obj);
+    }
+
+    function step1_Explain(obj) {
+      showBubble('shop', obj.name + " " + obj.reading);
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.onclick = () => step2_AskUnderstanding(obj);
+    }
+
+    function step2_AskUnderstanding(obj) {
+      showBubble('shop', "ཁྱོད་ཀྱིས་ཧ་གོ་ཡི་ག?");
+      const boyBubble = document.getElementById('boy-bubble');
+      const boyText = document.getElementById('boy-text');
+      boyBubble.classList.remove('hidden');
+      boyText.innerHTML = `
+        <div class="dzongkha text-center space-y-4 py-2">
+          <div class="text-2xl mb-4">ཧ་གོ་ཡི་ག?</div>
+          <div class="flex justify-center gap-8">
+            <button onclick="handleYes()" class="bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-3xl text-2xl font-bold shadow-md transition-all">ཧ་གོ་ཡི།</button>
+            <button onclick="handleNo()" class="bg-red-600 hover:bg-red-700 text-white px-10 py-4 rounded-3xl text-2xl font-bold shadow-md transition-all">ཧ་མ་གོ།</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('nextBtn').style.display = 'none';
+    }
+
+    function handleYes() {
+      document.getElementById('boy-bubble').classList.add('hidden');
+      showBubble('shop', currentObj.quiz.dialogue);
+      setTimeout(() => setupObjectQuiz(currentObj.quiz), 900);
+    }
+
+    function handleNo() {
+      document.getElementById('boy-bubble').classList.add('hidden');
+      showBubble('shop', currentObj.name + "། " + currentObj.reading);
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'block';
+      nextBtn.innerHTML = 'འཕྲོ་མཐུད། Next ➡️';
+      nextBtn.onclick = () => step2_AskUnderstanding(currentObj);
+    }
+
+    function setupObjectQuiz(quizData) {
+      const quiz = document.getElementById('quizLevel2');
+      const optionsDiv = document.getElementById('optionsLevel2');
+      quiz.classList.remove('hidden');
+      optionsDiv.innerHTML = '';
+      quizData.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.className = "dzongkha bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-5 rounded-3xl text-2xl font-bold w-full transition-transform";
+        btn.onclick = () => checkObjectAnswer(index, quizData);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkObjectAnswer(selectedIndex, quizData) {
+      const isCorrect = selectedIndex === quizData.answer;
+      if (isCorrect) {
+        points += 15;
+        document.getElementById('score').innerText = points;
+        showBubble('shop', "ལེགས་སོ།");
+        createReward();
+      } else {
+        showBubble('shop', "ལོག་ཚར་གཅིག་བལྟ།");
+        resetScoreOnWrong();
+      }
+      hideAllQuizzes();
+      if (currentFoundImage) {
+        currentFoundImage.style.transition = "opacity 1s";
+        currentFoundImage.style.opacity = "0";
+        setTimeout(() => { if (currentFoundImage) currentFoundImage.remove(); currentFoundImage = null; }, 1000);
+      }
+      openedBoxes++;
+      if (openedBoxes >= 3) {
+        setTimeout(finishLevel2, 1200);
+      } else {
+        showBubble('shop', "སྒྲོམ་ནང་ག་ཅི་འདུག་ག་བལྟ།");
+        canClickBoxes = true;
+      }
+    }
+
+    function finishLevel2() {
+      level2Music.pause();
+      bgMusic.play().catch(() => {});
+      const player = document.getElementById('player');
+      player.classList.add('walking');
+      player.style.left = "15%";
+      setTimeout(() => {
+        player.classList.remove('walking');
+        showBubble('shop', "ལེགས་སོ། ཁྱོད་ཀྱིས་ཅ་ལ་ཆ་ཚང་ཐོབ་ཅི། དེའི་སྡེབ་དང་དོན་ཡང་ཤེས་ཅི།");
+        setTimeout(() => { nextLevelNumber = 3; goToNextShop(); }, 1500);
+      }, 1500);
+    }
+
+    // ====================== LEVEL 3 ======================
+    function startLevel3() {
+      document.getElementById('level3Intro').classList.add('hidden');
+      document.getElementById('level').innerText = "Level 3";
+      gameState = "LEVEL3";
+      level3Index = 0;
+      showBubble('shop', "ད་གནས་རིམ་གསུམ་པ་ནང་ལྷོད་ཅི། མིག་ཏོ་གི་ལེགས་ཤོམ་སྦེ་བལྟ་དགོ།");
+      setTimeout(() => loadLevel3Scene(0), 1400);
+    }
+
+    function loadLevel3Scene(index) {
+      const data = level3Data[index];
+      const old = document.getElementById('level3Scene');
+      if (old) old.remove();
+      const world = document.getElementById('world');
+      const img = document.createElement('img');
+      img.src = data.image;
+      img.id = "level3Scene";
+      img.className = "absolute bottom-28 left-1/2 -translate-x-1/2 w-80 md:w-96 object-pop shadow-2xl";
+      world.appendChild(img);
+      showBubble('shop', "ཁོ་ག་ཅི་འབད་དེས? What is he doing?");
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = "block";
+      nextBtn.innerHTML = 'འཕྲོ་མཐུད། Next ➡️';
+      nextBtn.onclick = () => showExplanationAndAudio(data);
+    }
+
+    function showExplanationAndAudio(data) {
+      showBubble('shop', data.explanation || "འདི་ " + data.correct + " ཟེར་བྲི་དགོ།");
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = "block";
+      nextBtn.innerHTML = 'དྲི་བའི་ལན་རྐྱབ། Answer Now ➡️';
+      nextBtn.onclick = () => {
+        showBubble('shop', data.question);
+        showLevel3TypingInput(data);
+        nextBtn.style.display = "none";
+      };
+    }
+
+    function showLevel3TypingInput(data) {
+      const quiz = document.getElementById('quizLevel3');
+      const container = document.getElementById('optionsLevel3');
+      quiz.classList.remove('hidden');
+      container.innerHTML = `
+        <input id="answerBox" class="w-full p-4 text-xl dzongkha rounded-3xl border-4 border-violet-300 focus:border-violet-600 text-center focus:outline-none" placeholder="འདི་ནང་བྲིས་..." autocomplete="off">
+        <button onclick="checkLevel3Answer()" class="w-full mt-6 bg-gradient-to-r from-violet-600 to-indigo-600 text-white py-4 rounded-3xl text-2xl font-bold hover:scale-105 transition-transform">སྤྲོད། Submit</button>
+      `;
+      setTimeout(() => document.getElementById('answerBox').focus(), 300);
+    }
+
+    function checkLevel3Answer() {
+      const input = document.getElementById('answerBox').value.trim();
+      const data = level3Data[level3Index];
+      if (!input) { showBubble('shop', "ཡིག་གྲངས་བྲིས་གནང་།"); return; }
+      const playerAnswer = input.toLowerCase();
+      const correctMainWord = data.correct.toLowerCase();
+      const isCorrect = playerAnswer.includes(correctMainWord);
+      if (isCorrect) {
+        points += 15;
+        document.getElementById('score').innerText = points;
+        showBubble('shop', "ལེགས་སོ། " + data.correct);
+        createReward();
+        hideAllQuizzes();
+        level3Index++;
+        if (level3Index < level3Data.length) {
+          setTimeout(() => loadLevel3Scene(level3Index), 1400);
+        } else {
+          setTimeout(finishLevel3, 1600);
+        }
+      } else {
+        showBubble('shop', "ལོག་ཚར་གཅིག་བལྟ། གཙོ་བོའི་ཚིག་གི་སྡེབ་ལེགས་ཤོམ་སྦེ་བྲིས།");
+        resetScoreOnWrong();
+      }
+    }
+
     function finishLevel3() {
+      const lastScene = document.getElementById('level3Scene');
+      if (lastScene) lastScene.remove();
       nextLevelNumber = 4;
       document.getElementById('normal-score').innerText = points;
       document.getElementById('normalComplete').classList.remove('hidden');
+    }
+
+    // ====================== LEVEL 4 ======================
+    function startLevel4() {
+      document.getElementById('level4Intro').classList.add('hidden');
+      document.getElementById('level').innerText = "Level 4 - Assessment";
+      gameState = "LEVEL4";
+      level4Index = 0;
+      level4Score = 0;
+      bgMusic.pause();
+      level2Music.pause();
+      level4Music.play().catch(() => {});
+      document.getElementById('score').innerText = '0';
+      loadLevel4Question(0);
+    }
+
+    function loadLevel4Question(index) {
+      if (index >= assessmentQuestions.length) {
+        finishLevel4();
+        return;
+      }
+      level4Index = index;
+      const q = assessmentQuestions[index];
+      hideAllQuizzes();
+      const quiz = document.getElementById('quizLevel4');
+      quiz.classList.remove('hidden');
+      document.getElementById('question-number').innerText = (index + 1);
+      document.getElementById('questionText').innerHTML = q.question;
+      const optionsDiv = document.getElementById('optionsLevel4');
+      optionsDiv.innerHTML = '';
+      if (q.type === "tf") {
+        optionsDiv.innerHTML = `
+          <button onclick="checkLevel4Answer(true)" class="w-full py-5 text-2xl dzongkha bg-blue-500 hover:bg-blue-600 text-white rounded-3xl">བདེན་པ། True</button>
+          <button onclick="checkLevel4Answer(false)" class="w-full py-5 text-2xl dzongkha bg-blue-500 hover:bg-blue-600 text-white rounded-3xl">རྫུན་པ། False</button>
+        `;
+      } else if (q.type === "fill") {
+        optionsDiv.innerHTML = `
+          <input id="level4AnswerBox" class="w-full p-5 text-2xl dzongkha rounded-3xl border-4 border-blue-300 focus:border-blue-600 text-center" placeholder="འདི་ནང་བྲིས་...">
+          <button onclick="checkLevel4FillAnswer()" class="w-full mt-4 py-5 text-2xl dzongkha bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl">སྤྲོད། Submit</button>
+        `;
+        setTimeout(() => document.getElementById('level4AnswerBox').focus(), 300);
+      } else if (q.type === "mcq") {
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.textContent = opt;
+          btn.className = "w-full py-5 text-2xl dzongkha bg-blue-500 hover:bg-blue-600 text-white rounded-3xl";
+          btn.onclick = () => checkLevel4Answer(i);
+          optionsDiv.appendChild(btn);
+        });
+      }
+    }
+
+    function checkLevel4Answer(selected) {
+      const q = assessmentQuestions[level4Index];
+      let isCorrect = false;
+      if (q.type === "tf") isCorrect = selected === q.answer;
+      else if (q.type === "mcq") isCorrect = selected === q.answer;
+      if (isCorrect) {
+        level4Score += 10;
+        document.getElementById('score').innerText = level4Score;
+        createReward();
+      }
+      level4Index++;
+      setTimeout(() => loadLevel4Question(level4Index), 1200);
+    }
+
+    function checkLevel4FillAnswer() {
+      const input = document.getElementById('level4AnswerBox').value.trim();
+      const q = assessmentQuestions[level4Index];
+      if (!input) return;
+      const isCorrect = input.includes(q.answer) || q.answer.includes(input);
+      if (isCorrect) {
+        level4Score += 10;
+        document.getElementById('score').innerText = level4Score;
+        createReward();
+      }
+      level4Index++;
+      setTimeout(() => loadLevel4Question(level4Index), 1200);
     }
 
     function finishLevel4() {
@@ -438,7 +910,7 @@
       level2Music.pause();
       level4Music.pause();
       resetAllVariables();
-      document.getElementById('welcome').classList.remove('hidden');
+      document.getElementById('welcome').style.display = 'flex';
       hideAllQuizzes();
       document.getElementById('normalComplete').classList.add('hidden');
       document.getElementById('finalComplete').classList.add('hidden');
@@ -447,16 +919,36 @@
       world.classList.remove('level4-bg');
     }
 
-    // ====================== KEYBOARD ======================
-    document.addEventListener('keydown', function(e) {
-      if (document.getElementById('welcome').classList.contains('hidden') === false) return;
+    function toggleMusic() {
+      const bg = document.getElementById('bgMusic');
+      const l2 = document.getElementById('level2Music');
+      if (bg.paused && (l2 ? l2.paused : true)) {
+        bg.play().catch(() => {});
+        document.getElementById('musicBtn').innerText = '🎵';
+      } else {
+        bg.pause();
+        if (l2) l2.pause();
+        document.getElementById('musicBtn').innerText = '🔇';
+      }
+    }
 
+    // ====================== KEYBOARD SUPPORT ======================
+    document.addEventListener('click', startIntroMusicOnce, { once: true });
+    function startIntroMusicOnce() {
+      if (introMusic) {
+        introMusic.volume = 0.5;
+        introMusic.currentTime = 0;
+        introMusic.play().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (document.getElementById('welcome').style.display === 'flex') return;
       if (e.key === "ArrowRight" || e.key === "Right") {
         e.preventDefault();
         const nextBtn = document.getElementById('nextBtn');
         if (nextBtn && nextBtn.style.display !== 'none') nextBtn.click();
       }
-
       if (e.key === "ArrowLeft" || e.key === "Left") {
         e.preventDefault();
         if (gameState === "LEVEL3" && !document.getElementById('quizLevel3').classList.contains('hidden')) {
@@ -468,7 +960,6 @@
           loadLevel4Question(level4Index);
         }
       }
-
       if (e.key === "Enter") {
         if (gameState === "LEVEL3") {
           const answerBox = document.getElementById('answerBox');
@@ -480,11 +971,11 @@
       }
     });
 
-    // Start the game with intro
+    // ====================== START THE GAME ======================
     window.addEventListener('load', () => {
+      getScrollbarWidth();
       showIntroScreen();
     });
-
   </script>
 </body>
 </html>
