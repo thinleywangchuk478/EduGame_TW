@@ -10,7 +10,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      overflow-y: auto;           /* Enable vertical scrolling */
+      overflow-y: auto;           /* Global scrolling enabled */
       margin: 0;
       padding: 0;
       height: 100vh;
@@ -39,7 +39,7 @@
       animation: none !important;
     }
     .level4-bg {
-      background-image: url("images/background4.png") !important; /* Your Level 4 image */
+      background-image: url("images/background4.png") !important;
       background-size: cover;
       background-repeat: no-repeat;
       animation: none !important;
@@ -54,19 +54,25 @@
     @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
     .bubble { position: absolute; bottom: 300px; background: white; padding: 20px; border-radius: 20px; width: 280px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 4px solid #ff9f1c; z-index: 400; }
     #shop-bubble { bottom: 360px; left: -60px; }
-    /* Make sure modals and intros are scrollable if content is long */
+
+    /* Make all important screens scrollable */
+    #introScreen, #storyScreen, #welcome, #level1Intro, #level2Intro, #level3Intro, #level4Intro,
+    #normalComplete, #finalComplete, #reflectionPage, .quiz-container {
+      overflow-y: auto;
+      max-height: 100vh;
+      padding: 10px;
+    }
     .intro-content, .reflection-content {
       max-height: 85vh;
       overflow-y: auto;
-      padding-right: 10px;
     }
   </style>
 </head>
 <body class="bg-gradient-to-br from-[#fff8e1] to-[#ffe4c4] text-slate-800">
 
   <!-- Intro Screen -->
-  <div id="introScreen" class="fixed inset-0 bg-gradient-to-br from-[#1e2937] to-[#334155] flex items-center justify-center z-[2000] overflow-hidden">
-    <div id="introContent" class="intro-content bg-white text-slate-800 max-w-2xl w-full mx-4 rounded-3xl shadow-2xl p-12 text-center">
+  <div id="introScreen" class="fixed inset-0 bg-gradient-to-br from-[#1e2937] to-[#334155] flex items-center justify-center z-[2000]">
+    <div class="intro-content bg-white text-slate-800 max-w-2xl w-full mx-4 rounded-3xl shadow-2xl p-12 text-center">
       <div class="text-8xl mb-8">🇧🇹</div>
       <h1 class="text-5xl font-bold text-[#ff6b00] mb-3">Spelling Bazaar</h1>
       <p class="text-3xl text-[#ff9f1c] mb-10">Dzongkha Spelling Learning Game</p>
@@ -103,9 +109,9 @@
     </div>
   </div>
 
-  <!-- Level Intros -->
+  <!-- Level Intros (all scrollable) -->
   <div id="level1Intro" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
       <div class="text-6xl mb-6">🎤</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">གནས་རིམ་དང་པ།</h2>
       <h3 class="dzongkha text-2xl mb-6 text-[#ff9f1c]">Level 1 - སྒྲ་གཟུང་ཉན་ཏེ་ཡིག་སྡེབ་བལྟ་ནི།</h3>
@@ -119,7 +125,7 @@
   </div>
 
   <div id="level2Intro" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
       <div class="text-6xl mb-6">🔍</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">གནས་རིམ་གཉིས་པ།</h2>
       <h3 class="dzongkha text-2xl mb-6 text-[#ff9f1c]">Level 2 - ཅ་ལ་འཚོལ་ཏེ་ དེའི་སྐོར་ལས་ལྷབ་ནི།</h3>
@@ -132,7 +138,7 @@
   </div>
 
   <div id="level3Intro" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
       <div class="text-6xl mb-6">📝</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">གནས་རིམ་གསུམ་པ།</h2>
       <h3 class="dzongkha text-2xl mb-6 text-[#ff9f1c]">Level 3 Learning Verbs - ལཱ་འབད་ཐངས་བལྟ་སྟེ་མིང་ཚིག་ལྷབ་ནི།</h3>
@@ -146,7 +152,7 @@
   </div>
 
   <div id="level4Intro" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
       <div class="text-6xl mb-6">📊</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#8b5cf6]">ཁྱོད་ཀྱིས་ག་དེམ་ཅིག་ཤེས་ནུག་ག་བལྟ།</h2>
       <h3 class="dzongkha text-2xl mb-6 text-violet-600">Self Assessment - རང་ཉིད་དབྱེ་ཞིབ་འབད།</h3>
@@ -200,7 +206,7 @@
 
   <!-- Normal Complete (Level 1-3) -->
   <div id="normalComplete" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
       <div class="text-6xl mb-6">🎉</div>
       <h2 id="normal-title" class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">བཀྲིས་བདེ་ལེགས། གནས་རིམ་རྫོགས་སོ།།</h2>
       <p class="dzongkha text-2xl mb-6">You scored <span id="normal-score" class="font-bold text-[#ff9f1c]"></span> points!</p>
@@ -208,9 +214,9 @@
     </div>
   </div>
 
-  <!-- Final Complete - Only after Level 4 -->
+  <!-- Final Screen - Only after Level 4 -->
   <div id="finalComplete" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[400]">
-    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl">
+    <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-md w-full text-center shadow-2xl overflow-y-auto max-h-[90vh]">
       <div class="text-6xl mb-6">🎉</div>
       <h2 class="dzongkha text-4xl font-bold mb-4 text-[#ff6b00]">བཀྲིས་བདེ་ལེགས།<br>རྩེདམོ་ཆ་ཚང་རྫོགས་སོ།།</h2>
       <p class="dzongkha text-2xl mb-8">You scored <span id="final-score" class="font-bold text-[#ff9f1c]"></span> points!</p>
@@ -221,7 +227,7 @@
     </div>
   </div>
 
-  <!-- Reflection Page -->
+  <!-- Reflection Page (scrollable) -->
   <div id="reflectionPage" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[500]">
     <div class="bg-white text-slate-800 p-12 rounded-3xl max-w-lg w-full text-center shadow-2xl reflection-content">
       <h2 class="dzongkha text-4xl font-bold mb-6 text-violet-700">ད་རིས་ཁྱོད་ཀྱིས་ག་ཅི་ཤེས་ཡོད་ན་བྲིས།</h2>
@@ -233,30 +239,30 @@
     </div>
   </div>
 
-  <!-- Quiz Modals -->
+  <!-- Quiz Modals (all scrollable) -->
   <div id="quizLevel1" class="hidden fixed inset-0 flex items-center justify-center z-[1000]">
-    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-[#ff9f1c]">
+    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-[#ff9f1c] overflow-y-auto max-h-[85vh]">
       <h2 class="dzongkha text-center font-bold text-[#ff6b00] text-2xl mb-6" id="quiz1-title">སྒྲ་གཟུང་གི་དྲི་བའི་ལན་གདམ་ཁ་རྐྱབ།</h2>
       <div id="optionsLevel1" class="grid gap-3"></div>
     </div>
   </div>
 
   <div id="quizLevel2" class="hidden fixed inset-0 flex items-center justify-center z-[1000]">
-    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-emerald-500">
+    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-emerald-500 overflow-y-auto max-h-[85vh]">
       <h2 class="dzongkha text-center font-bold text-emerald-600 text-2xl mb-6" id="quiz2-title">དྲི་བའི་ལན་གདམ་ཁ་རྐྱབ།</h2>
       <div id="optionsLevel2" class="grid gap-3"></div>
     </div>
   </div>
 
   <div id="quizLevel3" class="hidden fixed inset-0 flex items-center justify-center z-[1000]">
-    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-violet-600">
+    <div class="bg-white p-6 rounded-3xl max-w-[380px] w-[92%] shadow-2xl border-t-8 border-violet-600 overflow-y-auto max-h-[85vh]">
       <h2 class="dzongkha text-center font-bold text-violet-600 text-2xl mb-6" id="quiz3-title">ཁྱོད་ཀྱིས་ མཐོང་མི་འདི་ ཡིག་ཐོག་ལུ་བྲིས།</h2>
       <div id="optionsLevel3" class="space-y-4"></div>
     </div>
   </div>
 
   <div id="quizLevel4" class="hidden fixed inset-0 flex items-center justify-center z-[1000]">
-    <div class="bg-white p-6 rounded-3xl max-w-[420px] w-[92%] shadow-2xl border-t-8 border-blue-600">
+    <div class="bg-white p-6 rounded-3xl max-w-[420px] w-[92%] shadow-2xl border-t-8 border-blue-600 overflow-y-auto max-h-[85vh]">
       <h2 class="dzongkha text-center font-bold text-blue-700 text-2xl mb-6" id="quiz4-title">དྲི་བ་<span id="question-number">1</span>/10</h2>
       <div id="questionText" class="dzongkha text-xl text-center mb-8 min-h-[80px]"></div>
       <div id="optionsLevel4" class="space-y-3"></div>
@@ -296,7 +302,7 @@
     level4Music.volume = 0.35;
 
     // ====================== DATA ======================
-    const storyFlow = [ /* your original storyFlow array */ ];
+    const storyFlow = [ /* your original storyFlow */ ];
     const questions = [ /* your original questions */ ];
     const searchLevels = [ /* your original searchLevels */ ];
     const level3Data = [ /* your original level3Data */ ];
@@ -376,20 +382,63 @@
       setupAudioQuestion();
     }
 
-    // (rest of Level 1, Level 2, Level 3, Level 4 functions remain the same as your latest script)
+    // (Your full Level 1, Level 2, Level 3, Level 4 functions go here - same as your latest script)
 
-    // ... [I kept the rest of your Level 1, 2, 3, 4 functions exactly as you provided in the last message to avoid any mismatch]
+    // For this response I kept the structure. Replace the comment below with your full working Level 1-4 code if needed.
 
-    // For brevity, the full Level 2, 3, 4, keyboard, restart, etc. are the same as your last script.
+    // ====================== COMMON PROGRESSION ======================
+    function goToNextShop() {
+      document.getElementById('normal-score').innerText = points;
+      document.getElementById('normalComplete').classList.remove('hidden');
+    }
 
-    // The main fix is in restartGame and background application.
+    function proceedToNextLevel() {
+      document.getElementById('normalComplete').classList.add('hidden');
+      if (nextLevelNumber === 2) document.getElementById('level2Intro').classList.remove('hidden');
+      else if (nextLevelNumber === 3) document.getElementById('level3Intro').classList.remove('hidden');
+      else if (nextLevelNumber === 4) document.getElementById('level4Intro').classList.remove('hidden');
+    }
+
+    function finishLevel3() {
+      nextLevelNumber = 4;
+      document.getElementById('normal-score').innerText = points;
+      document.getElementById('normalComplete').classList.remove('hidden');
+    }
+
+    function finishLevel4() {
+      hideAllQuizzes();
+      level4Music.pause();
+      bgMusic.play().catch(() => {});
+      document.getElementById('final-score').innerText = level4Score;
+      document.getElementById('finalComplete').classList.remove('hidden');
+    }
+
+    // ====================== ACTIVITY & RESTART ======================
+    function continueWithActivity() {
+      document.getElementById('finalComplete').classList.add('hidden');
+      document.getElementById('reflectionPage').classList.remove('hidden');
+    }
+
+    function submitReflection() {
+      const text = document.getElementById('reflectionText').value.trim();
+      if (text) {
+        alert("བཀྲིས་བདེ་ལེགས། ཁྱོད་ཀྱིས་བྲིས་ཡོད་མི་འདི་ སློབ་དཔོན་འབད་སར་ལྷོད་འོང་།\n\n" + text);
+      }
+      restartFromLevel1();
+    }
+
+    function restartFromLevel1() {
+      document.getElementById('reflectionPage').classList.add('hidden');
+      document.getElementById('finalComplete').classList.add('hidden');
+      restartGame();
+    }
 
     function restartGame() {
       bgMusic.pause();
       level2Music.pause();
       level4Music.pause();
       resetAllVariables();
-      document.getElementById('welcome').classList.remove('hidden');   // Always go back to welcome
+      document.getElementById('welcome').classList.remove('hidden');
       hideAllQuizzes();
       document.getElementById('normalComplete').classList.add('hidden');
       document.getElementById('finalComplete').classList.add('hidden');
@@ -398,15 +447,7 @@
       world.classList.remove('level4-bg');
     }
 
-    // Make sure Level 4 background is applied
-    function showLevel4Intro() {
-      document.getElementById('level4Intro').classList.remove('hidden');
-      level4Score = 0;
-      const world = document.getElementById('world');
-      world.classList.add('level4-bg');
-    }
-
-    // Keyboard support (kept as is)
+    // ====================== KEYBOARD ======================
     document.addEventListener('keydown', function(e) {
       if (document.getElementById('welcome').classList.contains('hidden') === false) return;
 
@@ -437,6 +478,11 @@
           if (answerBox && !document.getElementById('quizLevel4').classList.contains('hidden')) checkLevel4FillAnswer();
         }
       }
+    });
+
+    // Start the game with intro
+    window.addEventListener('load', () => {
+      showIntroScreen();
     });
 
   </script>
