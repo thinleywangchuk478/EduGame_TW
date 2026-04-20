@@ -86,9 +86,9 @@
   <!-- Intro Screen (Developer + Purpose) - Now Scrollable -->
   <div id="introScreen" class="fixed inset-0 bg-gradient-to-br from-[#1e2937] to-[#334155] flex items-center justify-center z-[2000] overflow-hidden">
     <div id="introContent" class="bg-white text-slate-800 max-w-2xl w-full mx-4 rounded-3xl shadow-2xl p-12 max-h-[92vh] flex flex-col">
-      <div class="text-8xl mb-8">🇧🇹</div>
-      <h1 class="text-5xl font-bold text-[#ff6b00] mb-3">Spelling Bazaar</h1>
-      <p class="text-3xl text-[#ff9f1c] mb-10">Dzongkha Spelling Learning Game</p>
+      <div class="text-5xl mb-5">🇧🇹</div>
+      <h1 class="dzongkha text-5xl font-bold text-[#ff6b00] mb-3">མིང་ཚིག་གི་ཁྲོམ།</h1>
+      <p class="text-2xl text-[#ff9f1c] mb-10">Dzongkha Spelling Learning Game</p>
       
       <div class="intro-content flex-1 overflow-y-auto pr-4 text-left mx-auto max-w-lg space-y-6 text-slate-700 text-xl">
         <p><strong>Developed by:</strong> Thinley Wangchuk</p>
@@ -109,7 +109,7 @@
   <div id="storyScreen" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[1500] overflow-hidden">
     <div class="bg-white text-slate-800 max-w-2xl w-full mx-4 rounded-3xl shadow-2xl p-8 md:p-12 max-h-[92vh] flex flex-col">
       <div class="intro-content flex-1 overflow-y-auto pr-4 text-center">
-        <div class="text-7xl mb-8">🇧🇹</div>
+        <div class="text-7xl mb-5">🇧🇹</div>
         <h2 class="text-4xl font-bold text-[#ff6b00] mb-8">The Young Trader's Dream</h2>
         <p class="text-2xl leading-relaxed text-slate-700">
           "In the bustling bazaar of Bhutan, a young boy dreams of becoming the greatest trader in the kingdom.<br><br>
@@ -476,14 +476,11 @@
       }, 800);
     }
 
-    // ====================== LEVEL 1 ======================
+    // ====================== LEVEL 1 - Improved Wrong Answer Handling ======================
     function startLevel1() {
       document.getElementById('level1Intro').classList.add('hidden');
       document.getElementById('level').innerText = "Level 1";
-      if (introMusic) {
-        introMusic.pause();
-        introMusic.currentTime = 0;
-      }
+      if (introMusic) introMusic.pause();
       if (bgMusic) {
         bgMusic.currentTime = 0;
         bgMusic.volume = 0.35;
@@ -530,23 +527,35 @@
     function checkAnswer(selectedIndex) {
       const q = questions[currentQuestion];
       const isCorrect = selectedIndex === q.answer;
+
       if (isCorrect) {
         correctCount++;
         points += 10;
         document.getElementById('score').innerText = points;
         showBubble('shop', "ལེགས་སོ། ཁྱོད་ཀྱིས་ཤེས་ནུག།");
+        currentQuestion++;
+        setTimeout(() => {
+          hideAllQuizzes();
+          if (correctCount >= 3) {
+            goToNextShop();
+          } else {
+            setupAudioQuestion();
+          }
+        }, 1400);
       } else {
         showBubble('shop', "ལན་མ་ཕོག། སྒྲ་ལོག་ཉན།");
         resetScoreOnWrong();
         lives--;
         document.getElementById('lives').innerText = lives;
-        if (lives <= 0) { hideAllQuizzes(); return; }
-      }
-      currentQuestion++;
-      if (correctCount >= 3) {
-        setTimeout(() => { hideAllQuizzes(); goToNextShop(); }, 1400);
-      } else if (currentQuestion < questions.length) {
-        setTimeout(() => { hideAllQuizzes(); setupAudioQuestion(); }, 1600);
+        if (lives <= 0) {
+          hideAllQuizzes();
+          return;
+        }
+        // Replay the same audio question on wrong answer
+        setTimeout(() => {
+          hideAllQuizzes();
+          playCurrentAudio();   // Replay audio before showing options again
+        }, 1600);
       }
     }
 
